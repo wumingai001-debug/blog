@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 - DevLog</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .post-detail {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .post-detail h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .post-content {
+      margin-top: 2rem;
+      line-height: 1.8;
+    }
+    .post-content h2 {
+      margin: 2rem 0 1rem;
+      color: var(--text);
+    }
+    .post-content h3 {
+      margin: 1.5rem 0 0.75rem;
+      color: var(--text);
+    }
+    .post-content p {
+      margin-bottom: 1rem;
+    }
+    .post-content code {
+      background: var(--code-bg);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.9em;
+    }
+    .post-content pre {
+      background: var(--code-bg);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .post-content pre code {
+      background: none;
+      padding: 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+    .back-link:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">DevLog</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="index.html#tags">标签</a>
+        <a href="index.html#about">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="post-detail">
+      <a href="index.html" class="back-link">← 返回列表</a>
+      <article id="postContent"></article>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DevLog. Built with ❤️</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // 解析URL参数获取文章ID
+    const params = new URLSearchParams(window.location.search);
+    const postId = parseInt(params.get('id'));
+    
+    // 查找文章
+    const post = posts.find(p => p.id === postId);
+    
+    if (post) {
+      document.title = `${post.title} - DevLog`;
+      
+      // 简单Markdown渲染
+      let content = post.content
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+        .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+        .replace(/^- (.+)$/gm, '<li>$1</li>');
+      
+      // 换行处理
+      content = content.split('\n\n').map(p => {
+        if (!p.startsWith('<')) return `<p>${p}</p>`;
+        return p;
+      }).join('');
+      
+      document.getElementById('postContent').innerHTML = `
+        <h1>${post.title}</h1>
+        <div class="post-meta">
+          <span class="date">📅 ${post.date}</span>
+          <span class="tags">🏷️ ${post.tags.join(', ')}</span>
+        </div>
+        <div class="post-content">${content}</div>
+      `;
+    } else {
+      document.getElementById('postContent').innerHTML = '<p>文章不存在</p>';
+    }
+  </script>
+</body>
+</html>

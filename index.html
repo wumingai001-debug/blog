@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tech Blog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">DevLog</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="#tags">标签</a>
+        <a href="#about">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="avatar"></div>
+      <h1>你好，我是 <span class="highlight">开发者</span></h1>
+      <p class="bio">热爱技术，专注后端开发，偶尔写写前端。喜欢折腾各种新技术。</p>
+      <div class="social-links">
+        <a href="#">GitHub</a>
+        <a href="#">Twitter</a>
+        <a href="#">Email</a>
+      </div>
+    </section>
+
+    <section class="tags-section" id="tags">
+      <h2>标签导航</h2>
+      <div class="tags-cloud" id="tagsCloud"></div>
+    </section>
+
+    <section class="posts-section">
+      <h2>最新文章</h2>
+      <div class="posts-list" id="postsList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DevLog. Built with ❤️</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
